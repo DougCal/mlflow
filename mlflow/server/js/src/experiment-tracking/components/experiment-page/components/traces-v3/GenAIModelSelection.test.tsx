@@ -35,6 +35,8 @@ const mockEndpointQueryResult = (data: any[], isLoading = false) =>
 describe('GenAIModelSelection', () => {
   const defaultProps = {
     onValidityChange: jest.fn(),
+    variant: 'issue-detection-modal' as const,
+    description: 'Configure the model',
   };
 
   beforeEach(() => {
@@ -169,9 +171,7 @@ describe('GenAIModelSelection', () => {
       },
     ]);
 
-    const { getByText } = renderWithDesignSystem(
-      <GenAIModelSelection {...defaultProps} showConfigureDirectly />,
-    );
+    const { getByText } = renderWithDesignSystem(<GenAIModelSelection {...defaultProps} showConfigureDirectly />);
 
     fireEvent.click(getByText('test-endpoint'));
     expect(getByText('Configure model directly')).toBeInTheDocument();
@@ -205,9 +205,7 @@ describe('GenAIModelSelection', () => {
       },
     ]);
 
-    const { getByText } = renderWithDesignSystem(
-      <GenAIModelSelection {...defaultProps} showCreateEndpoint />,
-    );
+    const { getByText } = renderWithDesignSystem(<GenAIModelSelection {...defaultProps} showCreateEndpoint />);
 
     fireEvent.click(getByText('test-endpoint'));
     expect(getByText('Create Gateway endpoint')).toBeInTheDocument();
